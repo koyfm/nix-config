@@ -16,6 +16,7 @@
               ruff
               rust-analyzer
               stylua
+              svelte-language-server
               tree-sitter
               ty
               vscode-langservers-extracted

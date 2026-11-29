@@ -692,11 +692,11 @@
     "nvim-config": {
       "flake": false,
       "locked": {
-        "lastModified": 1774971425,
-        "narHash": "sha256-qDxzJ4kx+21msLuZidlnCbD+jQWrWrX2aNc81a/tbi0=",
+        "lastModified": 1795969959,
+        "narHash": "sha256-7D/2YZ81tKD3czKJnB/eJXNVRkmsjKnXxuC3ciwn3nY=",
         "owner": "koyfm",
         "repo": "nvim",
-        "rev": "7ead3bc3e9cfeb2455fc6fb8ddf8cd191e3f8d65",
+        "rev": "8ffc8235635a0d3c45e53290a1b9f2231870fb2a",
         "type": "github"
       },
       "original": {
