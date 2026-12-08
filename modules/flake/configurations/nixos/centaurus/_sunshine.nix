@@ -31,5 +31,7 @@
     };
   };
 
+  systemd.user.services.sunshine.unitConfig.ConditionUser = "koi";
+
   home-manager.users.koi.programs.niri.settings.outputs."sunshine".scale = 2;
 }
