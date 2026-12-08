@@ -46,7 +46,14 @@ in
 
       hardware = {
         graphics.enable = true;
-        bluetooth.enable = true;
+        bluetooth = {
+          enable = true;
+          disabledPlugins = [ "hostname" ];
+          settings.General = {
+            FastConnectable = true;
+            Name = "Nintendo"; # https://github.com/DanielOgorchock/linux/issues/33
+          };
+        };
         steam-hardware.enable = true;
       };
 
