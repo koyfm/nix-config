@@ -23,28 +23,7 @@
             qpwgraph
           ];
 
-          services.easyeffects = {
-            enable = true;
-            extraPresets = {
-              "Noise Reduction" = {
-                input = {
-                  blocklist = [ ];
-                  plugins_order = [ "rnnoise#0" ];
-                  "rnnoise#0" = {
-                    bypass = false;
-                    enable-vad = true;
-                    input-gain = 0;
-                    model-name = "\"\"";
-                    output-gain = 0;
-                    release = 20;
-                    use-standard-model = true;
-                    vad-thres = 50;
-                    wet = 0;
-                  };
-                };
-              };
-            };
-          };
+          services.easyeffects.enable = true;
         };
       };
   };
