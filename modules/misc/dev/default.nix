@@ -43,7 +43,10 @@ top: {
     modules.homeManager.dev =
       { pkgs, lib, ... }:
       {
-        imports = [ top.config.flake.modules.homeManager.neovim ];
+        imports = [
+          ./_ai.nix
+          top.config.flake.modules.homeManager.neovim
+        ];
 
         config = {
           home.packages =
@@ -73,10 +76,6 @@ top: {
               nix-direnv.enable = true;
             };
             opencode.enable = true;
-            pi-coding-agent = {
-              enable = true;
-              mutableSettings = true;
-            };
             uv.enable = true;
             vscode = {
               enable = true;

@@ -2,6 +2,8 @@
 {
   # nixpkgs.config.rocmSupport = true;
 
+  sops.secrets.searx-env = { };
+
   networking.firewall.allowedTCPPorts = [
     49374 # opencode
   ];
@@ -102,38 +104,93 @@
     MESA_SHADER_CACHE_DIR = "/var/cache/llama-cpp";
   };
 
-  home-manager.users.koi.programs = {
-    opencode.settings.server.hostname = "0.0.0.0";
+  services.searx = {
+    enable = true;
+    environmentFile = config.sops.secrets.searx-env.path;
+    settings = {
+      server = {
+        bind_address = "127.0.0.1";
+        port = 8888;
+        secret_key = "$SEARX_SECRET_KEY";
+        limiter = false;
+      };
+      search.formats = [
+        "html"
+        "json"
+      ];
+      use_default_settings.engines.keep_only = [
+        "brave"
+        "duckduckgo"
+        "qwant"
+        "wikipedia"
+        "wikidata"
+        "github"
+        "stackoverflow"
+        "arch linux wiki"
+        "gentoo"
+        "mdn"
+        "pypi"
+        "arxiv"
+        "semantic scholar"
+      ];
+      engines = [
+        {
+          name = "qwant";
+          disabled = false;
+        }
+      ];
+    };
+  };
 
-    pi-coding-agent = {
-      settings = {
-        defaultProvider = "llamacpp";
-        defaultModel = "Qwen4-35B-A3B";
+  home-manager.users.koi = {
+    programs = {
+      opencode.settings.server.hostname = "0.0.0.0";
+
+      pi-coding-agent = {
+        settings = {
+          defaultProvider = "llamacpp";
+          defaultModel = "Qwen4-35B-A3B";
+          defaultThinkingLevel = "high";
+        };
+        models.providers.llamacpp = {
+          baseUrl = "http://localhost:${toString config.services.llama-cpp.settings.port}/v1";
+          api = "openai-completions";
+          apiKey = "none";
+          models = [
+            {
+              id = "Qwen4-35B-A3B";
+              name = "Qwen4 35B A3B (ISTA Q4_K_S)";
+              reasoning = true;
+              thinkingLevelMap = {
+                off = null;
+                minimal = null;
+                medium = null;
+                xhigh = "xhigh";
+              };
+              input = [
+                "text"
+                "image"
+              ];
+              contextWindow = 262144;
+              maxTokens = 32768;
+              cost = {
+                input = 0.02;
+                output = 0.15;
+                cacheRead = 0;
+                cacheWrite = 0;
+              };
+            }
+          ];
+        };
       };
-      models.providers.llamacpp = {
-        baseUrl = "http://localhost:${toString config.services.llama-cpp.settings.port}/v1";
-        api = "openai-completions";
-        apiKey = "none";
-        models = [
-          {
-            id = "Qwen4-35B-A3B";
-            name = "Qwen4 35B A3B (ISTA Q4_K_S)";
-            reasoning = true;
-            input = [
-              "text"
-              "image"
-            ];
-            contextWindow = 262144;
-            maxTokens = 32768;
-            cost = {
-              input = 0.02;
-              output = 0.15;
-              cacheRead = 0;
-              cacheWrite = 0;
-            };
-          }
-        ];
-      };
+    };
+
+    home.file.".pi/agent/web-search.json".text = builtins.toJSON {
+      provider = "searxng";
+      searxngBaseUrl = "http://127.0.0.1:${toString config.services.searx.settings.server.port}";
+      webSearch.allowedProviders = [ "searxng" ];
+      fetchRouting.providers = [ "http" ];
+      retrievalOnly = true;
     };
   };
 }
