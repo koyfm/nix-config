@@ -187,7 +187,7 @@
 
     home.file.".pi/agent/web-search.json".text = builtins.toJSON {
       provider = "searxng";
-      searxngBaseUrl = "http://127.0.0.1:${toString config.services.searx.settings.server.port}";
+      searxngBaseUrl = "http://localhost:${toString config.services.searx.settings.server.port}";
       webSearch.allowedProviders = [ "searxng" ];
       fetchRouting.providers = [ "http" ];
       retrievalOnly = true;
